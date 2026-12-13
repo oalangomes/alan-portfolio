@@ -33,6 +33,7 @@ export interface Project {
   visual: ProjectVisual;
   eyebrow: string;
   githubUrl?: string;
+  evidence?: { url: string; label: string; finding: string };
   hashtags: string[];
   summary: string;
   description: string;
@@ -46,6 +47,7 @@ interface ProjectDefinition {
   name: string;
   eyebrow: LocalizedText;
   githubUrl?: string;
+  evidence?: { url: string; label: LocalizedText; finding: LocalizedText };
   hashtags: string[];
   summary: LocalizedText;
   description: LocalizedText;
@@ -55,6 +57,15 @@ interface ProjectDefinition {
 }
 
 const projectVisualDefinitions: Record<number, ProjectVisualDefinition> = {
+  6: {
+    kind: 'data-pipeline',
+    label: { en: 'How a repository becomes searchable', 'pt-BR': 'Como um repositório se torna pesquisável' },
+    nodes: {
+      en: ['Repository', 'Index', 'Search', 'SDK & CLI', 'MCP'],
+      'pt-BR': ['Repositório', 'Índice', 'Busca', 'SDK e CLI', 'MCP'],
+    },
+    tone: 'cyan',
+  },
   0: {
     kind: 'governed-context',
     label: {
@@ -129,9 +140,48 @@ const projectVisualDefinitions: Record<number, ProjectVisualDefinition> = {
   },
 };
 
-const projectOrder = [1, 0, 5, 4, 2, 3];
+const projectOrder = [6, 1, 0, 5, 4, 2, 3];
+
+export const featuredProjectIds = [6, 1] as const;
 
 const projectDefinitions: ProjectDefinition[] = [
+  {
+    id: 6,
+    name: 'FetchCore',
+    eyebrow: { en: 'Code Search / Open Source', 'pt-BR': 'Busca de código / Open Source' },
+    githubUrl: 'https://github.com/oalangomes/fetchcore',
+    evidence: {
+      url: 'https://github.com/oalangomes/fetchcore/pull/295',
+      label: { en: 'Read the cross-platform validation', 'pt-BR': 'Ver a validação multiplataforma' },
+      finding: {
+        en: 'The installed Python package was checked across SDK, CLI and MCP on Windows and WSL.',
+        'pt-BR': 'O pacote Python instalado foi validado via SDK, CLI e MCP em Windows e WSL.',
+      },
+    },
+    hashtags: ['Python', 'SQLite', 'SolrCloud', 'MCP'],
+    summary: {
+      en: 'Repository search that gives developers and coding agents ranked results with source evidence.',
+      'pt-BR': 'Busca em repositórios que entrega a desenvolvedores e agentes de código resultados ordenados com evidências da fonte.',
+    },
+    description: {
+      en: 'FetchCore indexes repositories and exposes search through an SDK, CLI and MCP. The embedded SQLite developer profile supports lexical search without an extension. Exact dense and hybrid search are opt-in there; the operational SolrCloud path remains separate.',
+      'pt-BR': 'O FetchCore indexa repositórios e expõe a busca por SDK, CLI e MCP. O perfil local com SQLite oferece busca lexical sem extensão. A busca vetorial exata e a híbrida são opcionais nesse perfil; o modo operacional com SolrCloud continua separado.',
+    },
+    highlights: {
+      en: [
+        'Use the same search capabilities from application code, a terminal or a coding agent.',
+        'Compare lexical, dense and hybrid retrieval on a fixed evaluation corpus.',
+        'Rebuild the local index explicitly before publishing the new text, vector and snapshot state together.',
+      ],
+      'pt-BR': [
+        'Use a busca no código da aplicação, no terminal ou num agente de código.',
+        'Compare busca lexical, vetorial e híbrida num conjunto fixo de avaliação.',
+        'Reconstrua explicitamente o índice local para publicar texto, vetores e identidade do snapshot juntos.',
+      ],
+    },
+    visibility: 'Public',
+    status: { en: 'Active development', 'pt-BR': 'Desenvolvimento ativo' },
+  },
   {
     id: 0,
     name: 'AgentsOrchNext',
@@ -178,6 +228,14 @@ const projectDefinitions: ProjectDefinition[] = [
       'pt-BR': 'Ferramentas para Desenvolvedores / Open Source',
     },
     githubUrl: 'https://github.com/oalangomes/RunnerOps',
+    evidence: {
+      url: 'https://github.com/oalangomes/RunnerOps/pull/161',
+      label: { en: 'Inspect the policy diagnostic PR', 'pt-BR': 'Ver o PR do diagnóstico de política' },
+      finding: {
+        en: 'The policy diagnostic separates configured intent from what a scheduler run actually used.',
+        'pt-BR': 'O diagnóstico de política separa o que foi configurado do que o agendador realmente usou.',
+      },
+    },
     hashtags: ['GitHub Actions', 'Linux', 'systemd', 'Automation'],
     summary: {
       en: 'A lightweight Linux control plane for operating multiple self-hosted GitHub Actions runners safely and on demand.',
@@ -381,6 +439,11 @@ export const getProjects = (language: Language): Project[] =>
       },
       eyebrow: project.eyebrow[language],
       githubUrl: project.githubUrl,
+      evidence: project.evidence && {
+        url: project.evidence.url,
+        label: project.evidence.label[language],
+        finding: project.evidence.finding[language],
+      },
       hashtags: project.hashtags,
       summary: project.summary[language],
       description: project.description[language],

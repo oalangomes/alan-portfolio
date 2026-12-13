@@ -12,7 +12,7 @@ import {
   useColorModeValue,
 } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
-import { FiArrowLeft, FiCheck, FiGithub } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowUpRight, FiCheck, FiGithub } from 'react-icons/fi';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import ProjectArchitectureDiagram from '../components/ProjectArchitectureDiagram';
 import { getProjects } from '../data/projects';
@@ -137,6 +137,7 @@ export default function ProjectDetails() {
             </Text>
 
             <Heading
+              as={'h1'}
               fontSize={{ base: '4xl', md: '6xl' }}
               lineHeight={1}
               letterSpacing={'-0.04em'}
@@ -296,6 +297,28 @@ export default function ProjectDetails() {
               </Box>
             </GridItem>
           </Grid>
+
+          {project.evidence && (
+            <Stack as={'section'} aria-labelledby={'project-evidence'} spacing={3} p={{ base: 5, md: 7 }} bg={softBg} borderRadius={'2xl'} borderWidth={'1px'} borderColor={borderColor}>
+              <Heading id={'project-evidence'} as={'h2'} size={'md'}>
+                {isPortuguese ? 'Evidência técnica' : 'Engineering evidence'}
+              </Heading>
+              <Text color={subtle}>{project.evidence.finding}</Text>
+              <Button
+                as={'a'}
+                href={project.evidence.url}
+                alignSelf={'flex-start'}
+                maxW={'100%'}
+                height={'auto'}
+                minH={10}
+                py={2}
+                whiteSpace={'normal'}
+                variant={'outline'}
+                rightIcon={<FiArrowUpRight />}>
+                {project.evidence.label}
+              </Button>
+            </Stack>
+          )}
 
           <HStack flexWrap={'wrap'} gap={3}>
             <Button

@@ -3,6 +3,7 @@ import {
   Button,
   Container,
   Heading,
+  Link,
   SimpleGrid,
   Stack,
   Text,
@@ -19,6 +20,9 @@ const copy = {
     eyebrow: 'Selected work',
     heading: 'Projects that represent how I think and build.',
     text: 'Not every meaningful project can be public. These case studies focus on the engineering problem, the decisions and the capabilities developed — with source links whenever the repository is public.',
+    lab: 'Small tools for reproducible experiments',
+    regression: 'Turn retrieval expectations into regression checks without tying them to one search backend.',
+    publication: 'Check comparability and turn benchmark outputs into static reports with provenance.',
     ctaLabel: 'Work together',
     ctaHeading: 'Interested in architecture, developer tooling or applied AI?',
     ctaText: 'If you have a hard engineering problem, a product that needs clearer boundaries or an AI idea that needs to survive reality, I am always open to a good technical conversation.',
@@ -28,6 +32,9 @@ const copy = {
     eyebrow: 'Projetos selecionados',
     heading: 'Projetos que representam como eu penso e construo.',
     text: 'Nem todo projeto relevante pode ser público. Estes estudos de caso focam no problema de engenharia, nas decisões e nas capacidades desenvolvidas — com links para o código sempre que o repositório é público.',
+    lab: 'Ferramentas para experimentos reproduzíveis',
+    regression: 'Transforma expectativas de busca em testes de regressão sem depender de um único motor de busca.',
+    publication: 'Valida se experimentos podem ser comparados e gera relatórios estáticos com a origem dos resultados.',
     ctaLabel: 'Vamos trabalhar juntos',
     ctaHeading: 'Interessado em arquitetura, developer tooling ou IA aplicada?',
     ctaText: 'Se você tem um problema difícil de engenharia, um produto que precisa de limites mais claros ou uma ideia de IA que precisa sobreviver à realidade, estou sempre aberto a uma boa conversa técnica.',
@@ -39,6 +46,10 @@ export default function Projects() {
   const { language } = useLanguage();
   const content = copy[language];
   const projects = getProjects(language);
+  const tools = [
+    { name: 'retrievalgate', url: 'https://github.com/oalangomes/retrievalgate', summary: content.regression },
+    { name: 'benchpub', url: 'https://github.com/oalangomes/benchpub', summary: content.publication },
+  ];
   const pageBg = useColorModeValue('gray.50', 'gray.900');
   const subtle = useColorModeValue('gray.600', 'gray.300');
   const cardBg = useColorModeValue('white', 'gray.900');
@@ -104,6 +115,20 @@ export default function Projects() {
               <ProjectCards key={project.id} {...project} index={index} />
             ))}
           </SimpleGrid>
+
+          <Stack as={'section'} aria-labelledby={'experiment-tools'} spacing={4}>
+            <Heading id={'experiment-tools'} as={'h2'} size={'lg'}>{content.lab}</Heading>
+            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
+              {tools.map((tool) => (
+                <Stack key={tool.name} spacing={2} p={5} borderWidth={'1px'} borderColor={borderColor} borderRadius={'xl'} bg={cardBg}>
+                  <Heading as={'h3'} size={'sm'}>
+                    <Link href={tool.url} textDecoration={'underline'}>{tool.name}</Link>
+                  </Heading>
+                  <Text color={subtle} lineHeight={1.65}>{tool.summary}</Text>
+                </Stack>
+              ))}
+            </SimpleGrid>
+          </Stack>
 
           <Box
             p={{ base: 6, md: 8 }}

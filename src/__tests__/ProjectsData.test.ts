@@ -4,6 +4,7 @@ test('orders selected work intentionally and includes project-specific architect
   const projects = getProjects('en');
 
   expect(projects.map((project) => project.name)).toEqual([
+    'FetchCore',
     'RunnerOps',
     'AgentsOrchNext',
     'Sports Intelligence Lab',
@@ -13,6 +14,7 @@ test('orders selected work intentionally and includes project-specific architect
   ]);
 
   expect(projects.map((project) => project.visual.kind)).toEqual([
+    'data-pipeline',
     'control-plane',
     'governed-context',
     'predictive-system',
@@ -28,9 +30,9 @@ test('localizes conceptual project diagrams without changing their structure', (
   const english = getProjects('en');
   const portuguese = getProjects('pt-BR');
 
-  expect(english[0].visual.kind).toBe(portuguese[0].visual.kind);
-  expect(english[0].visual.nodes[1]).toBe('Control');
-  expect(portuguese[0].visual.nodes[1]).toBe('Controle');
+  expect(english[1].visual.kind).toBe(portuguese[1].visual.kind);
+  expect(english[1].visual.nodes[1]).toBe('Control');
+  expect(portuguese[1].visual.nodes[1]).toBe('Controle');
 
   const sportsEn = english.find((project) => project.name === 'Sports Intelligence Lab');
   const sportsPt = portuguese.find((project) => project.name === 'Sports Intelligence Lab');
@@ -45,4 +47,15 @@ test('localizes conceptual project diagrams without changing their structure', (
   ]);
   expect(sportsPt?.visual.nodes[0]).toBe('Dados esportivos');
   expect(sportsPt?.visual.nodes[3]).toBe('Avaliação');
+});
+
+test('keeps legacy project IDs and attaches localized public evidence to featured work', () => {
+  const en = getProjects('en');
+  const pt = getProjects('pt-BR');
+  expect(en.slice(0, 2).map((project) => project.id)).toEqual([6, 1]);
+  for (const [index, url] of ['https://github.com/oalangomes/fetchcore/pull/295', 'https://github.com/oalangomes/RunnerOps/pull/161'].entries()) {
+    expect(en[index].evidence?.url).toBe(url);
+    expect(pt[index].evidence?.url).toBe(url);
+    expect(pt[index].evidence?.finding).not.toBe(en[index].evidence?.finding);
+  }
 });
