@@ -11,7 +11,7 @@ afterEach(() => {
 
 function renderDiagram(language: 'en' | 'pt-BR') {
   window.localStorage.setItem('alan-portfolio-language', language);
-  const visual = getProjects(language)[0].visual;
+  const visual = getProjects(language).find((project) => project.id === 1)!.visual;
 
   return render(
     <ChakraProvider theme={theme}>

@@ -5,6 +5,7 @@ import {
   Grid,
   GridItem,
   Heading,
+  Link,
   HStack,
   SimpleGrid,
   Stack,
@@ -14,6 +15,7 @@ import {
 import { FiArrowUpRight } from 'react-icons/fi';
 import { Link as RouterLink } from 'react-router-dom';
 import ArchitectureMotif from '../components/ArchitectureMotif';
+import { featuredProjectIds, getProjects } from '../data/projects';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const copy = {
@@ -24,6 +26,8 @@ const copy = {
     intro:
       "I'm Alan Gomes, a software architect and hands-on engineer with a career that started in 2012. My work sits between architecture, product engineering, automation and the practical use of AI in software development.",
     work: 'View selected work',
+    caseStudies: 'Selected open-source work',
+    evidence: 'Engineering evidence',
     about: 'About me',
     pillars: [
       {
@@ -56,6 +60,8 @@ const copy = {
     intro:
       'Sou Alan Gomes, arquiteto de software e engenheiro hands-on, com uma carreira iniciada em 2012. Meu trabalho está na interseção entre arquitetura, engenharia de produto, automação e uso prático de IA no desenvolvimento de software.',
     work: 'Ver projetos selecionados',
+    caseStudies: 'Projetos open source em destaque',
+    evidence: 'Evidência técnica',
     about: 'Sobre mim',
     pillars: [
       {
@@ -87,6 +93,9 @@ const copy = {
 export default function Home() {
   const { language } = useLanguage();
   const content = copy[language];
+  const featured = getProjects(language).filter(
+    (project) => featuredProjectIds.some((id) => id === project.id),
+  );
 
   const pageBg = useColorModeValue('gray.50', 'gray.900');
   const subtle = useColorModeValue('gray.600', 'gray.300');
@@ -151,7 +160,7 @@ export default function Home() {
       <Container
         maxW={'7xl'}
         position={'relative'}
-        py={{ base: 16, md: 24, lg: 28 }}
+        py={{ base: 10, md: 16, lg: 20 }}
         px={{ base: 4, md: 6 }}>
         <Stack spacing={{ base: 14, md: 20 }}>
           <Grid
@@ -178,6 +187,7 @@ export default function Home() {
                 </Box>
 
                 <Heading
+                  as={'h1'}
                   maxW={'900px'}
                   fontWeight={850}
                   fontSize={{ base: '3xl', sm: '4xl', md: '6xl', xl: '7xl' }}
@@ -312,6 +322,48 @@ export default function Home() {
               </Box>
             </GridItem>
           </Grid>
+
+          <Stack as={'section'} aria-labelledby={'featured-work'} spacing={5}>
+            <Heading id={'featured-work'} as={'h2'} size={'lg'} letterSpacing={'-0.03em'}>
+              {content.caseStudies}
+            </Heading>
+            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5}>
+              {featured.map((project, index) => (
+                <Stack
+                  as={'article'}
+                  key={project.id}
+                  minW={0}
+                  p={{ base: 5, md: 7 }}
+                  spacing={4}
+                  borderWidth={'1px'}
+                  borderColor={borderColor}
+                  borderRadius={'2xl'}
+                  bg={cardBg}
+                  boxShadow={cardShadow}>
+                  <Text color={muted} fontSize={'xs'} fontWeight={800} letterSpacing={'0.1em'} textTransform={'uppercase'}>
+                    {'0' + (index + 1)} / {project.eyebrow}
+                  </Text>
+                  <Heading as={'h3'} size={'lg'}>
+                    <Link as={RouterLink} to={'/ProjectDetails/' + project.id} textDecoration={'underline'} textUnderlineOffset={'0.18em'}>
+                      {project.name}
+                    </Link>
+                  </Heading>
+                  <Text color={subtle} lineHeight={1.65} flex={1}>{project.summary}</Text>
+                  {project.evidence && (
+                    <Stack spacing={2} p={4} borderRadius={'lg'} bg={softBg}>
+                      <Text fontSize={'xs'} fontWeight={800} textTransform={'uppercase'} letterSpacing={'0.09em'}>
+                        {content.evidence}
+                      </Text>
+                      <Text color={subtle} fontSize={'sm'} lineHeight={1.6}>{project.evidence.finding}</Text>
+                      <Link href={project.evidence.url} fontSize={'sm'} fontWeight={700} textDecoration={'underline'}>
+                        {project.evidence.label}
+                      </Link>
+                    </Stack>
+                  )}
+                </Stack>
+              ))}
+            </SimpleGrid>
+          </Stack>
 
           <Box
             p={{ base: 5, md: 6 }}

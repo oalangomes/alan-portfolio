@@ -54,3 +54,11 @@ test('renders the portfolio positioning in Brazilian Portuguese', () => {
     screen.queryByRole('img', { name: /mapa conceitual de arquitetura/i }),
   ).not.toBeInTheDocument();
 });
+
+test('links featured work to stable case-study routes and independent evidence', () => {
+  renderHome('pt-BR');
+  expect(screen.getByRole('heading', { name: 'Projetos open source em destaque' })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'FetchCore' })).toHaveAttribute('href', '/ProjectDetails/6');
+  expect(screen.getByRole('link', { name: 'RunnerOps' })).toHaveAttribute('href', '/ProjectDetails/1');
+  expect(screen.getByRole('link', { name: 'Ver a validação multiplataforma' })).toHaveAttribute('href', 'https://github.com/oalangomes/fetchcore/pull/295');
+});
