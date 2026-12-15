@@ -59,3 +59,22 @@ test('keeps legacy project IDs and attaches localized public evidence to feature
     expect(pt[index].evidence?.finding).not.toBe(en[index].evidence?.finding);
   }
 });
+
+
+test('publishes FetchCore v0.0.1 resources in both portfolio languages', () => {
+  const en = getProjects('en').find((project) => project.name === 'FetchCore');
+  const pt = getProjects('pt-BR').find((project) => project.name === 'FetchCore');
+
+  expect(en?.status).toBe('Public technical preview · v0.0.1');
+  expect(pt?.status).toBe('Prévia técnica pública · v0.0.1');
+  expect(en?.resources?.map((resource) => resource.url)).toEqual([
+    'https://github.com/oalangomes/fetchcore/releases/tag/v0.0.1',
+    'https://github.com/oalangomes/fetchcore/blob/master/docs/guides/public-demo-v0.0.1.md',
+    'https://github.com/oalangomes/fetchcore/tree/master/docs/guides',
+  ]);
+  expect(pt?.resources?.map((resource) => resource.label)).toEqual([
+    'Release v0.0.1',
+    'Executar a demonstração pública',
+    'Documentação',
+  ]);
+});
