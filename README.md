@@ -26,7 +26,7 @@ The portfolio itself is also an engineering project:
 
 The published portfolio currently highlights representative work across:
 
-- **FetchCore** — code intelligence and repository knowledge infrastructure for AI-assisted software engineering. The public [v0.0.1 release](https://github.com/oalangomes/fetchcore/releases/tag/v0.0.1) includes a pinned [SQLite and MCP demo](https://github.com/oalangomes/fetchcore/blob/master/docs/guides/public-demo-v0.0.1.md), architecture and [developer documentation](https://github.com/oalangomes/fetchcore/tree/master/docs);
+- **FetchCore** — code intelligence and repository knowledge infrastructure for AI-assisted software engineering. The public [v0.0.1 release](https://github.com/oalangomes/fetchcore/releases/tag/v0.0.1) includes a pinned [SQLite walkthrough with MCP/Codex setup](https://github.com/oalangomes/fetchcore/blob/master/docs/guides/public-demo-v0.0.1.md), architecture and [developer documentation](https://github.com/oalangomes/fetchcore/tree/master/docs);
 - **RunnerOps** — open-source Linux operations layer for self-hosted GitHub Actions runners, with `runnerctl` as its public CLI;
 - **AgentsOrchNext** — governed coding-agent and context-engineering R&D;
 - **Sports Intelligence Lab** — predictive-analytics experiments focused on sports data, backtesting, evaluation and evidence-based decision support;
