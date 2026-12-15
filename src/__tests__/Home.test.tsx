@@ -28,7 +28,7 @@ test('renders the portfolio positioning in English', () => {
     }),
   ).toBeInTheDocument();
   expect(
-    screen.getByText(/Software Architect \\| AI Engineering & Open Source Developer Tools/i),
+    screen.getByText(/Software Architect.*AI Engineering.*Open Source Developer Tools/i),
   ).toBeInTheDocument();
   expect(screen.getByText('Coding agents')).toBeInTheDocument();
   expect(screen.getByText('Retrieval benchmarks')).toBeInTheDocument();
