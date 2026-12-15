@@ -58,7 +58,7 @@ const copy = {
     heading:
       'Eu projeto sistemas que tornam software complexo mais fácil de construir, entender e evoluir.',
     intro:
-      'Sou Alan Gomes, arquiteto de software e engenheiro hands-on, com uma carreira iniciada em 2012. Meu trabalho está na interseção entre arquitetura de software, engenharia assistida por IA, ferramentas open source para desenvolvedores e entrega prática de produtos.',
+      'Sou Alan Gomes, arquiteto de software e engenheiro hands-on, com uma carreira iniciada em 2012. Meu trabalho está na interseção entre arquitetura de software, engenharia assistida por IA, engenharia de contexto, Code Intelligence, ferramentas open source para desenvolvedores e entrega prática de produtos.',
     work: 'Ver projetos selecionados',
     caseStudies: 'Projetos open source em destaque',
     evidence: 'Evidência técnica',
