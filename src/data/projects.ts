@@ -34,6 +34,7 @@ export interface Project {
   eyebrow: string;
   githubUrl?: string;
   evidence?: { url: string; label: string; finding: string };
+  resources?: { url: string; label: string }[];
   hashtags: string[];
   summary: string;
   description: string;
@@ -48,6 +49,7 @@ interface ProjectDefinition {
   eyebrow: LocalizedText;
   githubUrl?: string;
   evidence?: { url: string; label: LocalizedText; finding: LocalizedText };
+  resources?: { url: string; label: LocalizedText }[];
   hashtags: string[];
   summary: LocalizedText;
   description: LocalizedText;
@@ -59,10 +61,10 @@ interface ProjectDefinition {
 const projectVisualDefinitions: Record<number, ProjectVisualDefinition> = {
   6: {
     kind: 'data-pipeline',
-    label: { en: 'How a repository becomes searchable', 'pt-BR': 'Como um repositório se torna pesquisável' },
+    label: { en: 'From repository sources to traceable evidence', 'pt-BR': 'De fontes do repositório a evidências rastreáveis' },
     nodes: {
-      en: ['Repository', 'Index', 'Search', 'SDK & CLI', 'MCP'],
-      'pt-BR': ['Repositório', 'Índice', 'Busca', 'SDK e CLI', 'MCP'],
+      en: ['Repository', 'Knowledge', 'Projection', 'Retrieval', 'Evidence'],
+      'pt-BR': ['Repositório', 'Conhecimento', 'Projeção', 'Retrieval', 'Evidência'],
     },
     tone: 'cyan',
   },
@@ -148,7 +150,7 @@ const projectDefinitions: ProjectDefinition[] = [
   {
     id: 6,
     name: 'FetchCore',
-    eyebrow: { en: 'Code Search / Open Source', 'pt-BR': 'Busca de código / Open Source' },
+    eyebrow: { en: 'Code Intelligence / Repository Knowledge', 'pt-BR': 'Code Intelligence / Conhecimento de Repositórios' },
     githubUrl: 'https://github.com/oalangomes/fetchcore',
     evidence: {
       url: 'https://github.com/oalangomes/fetchcore/pull/295',
@@ -158,29 +160,36 @@ const projectDefinitions: ProjectDefinition[] = [
         'pt-BR': 'O pacote Python instalado foi validado via SDK, CLI e MCP em Windows e WSL.',
       },
     },
-    hashtags: ['Python', 'SQLite', 'SolrCloud', 'MCP'],
+    resources: [
+      { url: 'https://github.com/oalangomes/fetchcore/releases/tag/v0.0.1', label: { en: 'Release v0.0.1', 'pt-BR': 'Release v0.0.1' } },
+      { url: 'https://github.com/oalangomes/fetchcore/blob/master/docs/guides/public-demo-v0.0.1.md', label: { en: 'Run the public demo', 'pt-BR': 'Executar a demonstração pública' } },
+      { url: 'https://github.com/oalangomes/fetchcore/tree/master/docs/guides', label: { en: 'Documentation', 'pt-BR': 'Documentação' } },
+    ],
+    hashtags: ['Code Intelligence', 'Repository Knowledge', 'Python', 'SQLite', 'MCP'],
     summary: {
-      en: 'Repository search that gives developers and coding agents ranked results with source evidence.',
-      'pt-BR': 'Busca em repositórios que entrega a desenvolvedores e agentes de código resultados ordenados com evidências da fonte.',
+      en: 'Code intelligence and repository knowledge infrastructure for AI-assisted software engineering.',
+      'pt-BR': 'Infraestrutura de code intelligence e conhecimento de repositórios para engenharia de software assistida por IA.',
     },
     description: {
-      en: 'FetchCore indexes repositories and exposes search through an SDK, CLI and MCP. The embedded SQLite developer profile supports lexical search without an extension. Exact dense and hybrid search are opt-in there; the operational SolrCloud path remains separate.',
-      'pt-BR': 'O FetchCore indexa repositórios e expõe a busca por SDK, CLI e MCP. O perfil local com SQLite oferece busca lexical sem extensão. A busca vetorial exata e a híbrida são opcionais nesse perfil; o modo operacional com SolrCloud continua separado.',
+      en: 'FetchCore acquires repository sources and builds canonical Repository Knowledge with typed evidence, symbols and relationships where extractors are available. It preserves repository identity, revision, paths, spans and checksums. Lexical, vector and optional graph stores are rebuildable projections, not sources of truth. CLI, Python SDK and MCP expose backend-neutral retrieval to coding agents and developer tools.',
+      'pt-BR': 'O FetchCore adquire fontes de repositórios e constrói Repository Knowledge canônico, com evidências tipadas, símbolos e relações onde há extratores disponíveis. Preserva identidade do repositório, revisão, caminhos, spans e checksums. Índices lexicais, vetoriais e de grafo são projeções reconstruíveis, não fontes de verdade. CLI, SDK Python e MCP expõem retrieval backend-neutral para coding agents e ferramentas de desenvolvimento.',
     },
     highlights: {
       en: [
-        'Use the same search capabilities from application code, a terminal or a coding agent.',
-        'Compare lexical, dense and hybrid retrieval on a fixed evaluation corpus.',
-        'Rebuild the local index explicitly before publishing the new text, vector and snapshot state together.',
+        'Canonical Repository Knowledge stays independent from replaceable search projections.',
+        'Typed evidence preserves repository identity, path, span, revision and checksum for source verification.',
+        'Local SQLite supports lexical indexing and Python symbol/relation navigation; other backend capabilities are optional.',
+        'Retrieval returns ranked candidates, not task satisfaction or semantic authority.',
       ],
       'pt-BR': [
-        'Use a busca no código da aplicação, no terminal ou num agente de código.',
-        'Compare busca lexical, vetorial e híbrida num conjunto fixo de avaliação.',
-        'Reconstrua explicitamente o índice local para publicar texto, vetores e identidade do snapshot juntos.',
+        'Repository Knowledge canônico permanece independente das projeções de busca substituíveis.',
+        'Evidências tipadas preservam identidade do repositório, caminho, span, revisão e checksum para verificação da fonte.',
+        'SQLite local oferece indexação lexical e navegação por símbolos/relações em Python; outras capacidades dependem do backend.',
+        'Retrieval retorna candidatos ordenados, não satisfação da tarefa nem autoridade semântica.',
       ],
     },
     visibility: 'Public',
-    status: { en: 'Active development', 'pt-BR': 'Desenvolvimento ativo' },
+    status: { en: 'Public technical preview · v0.0.1', 'pt-BR': 'Prévia técnica pública · v0.0.1' },
   },
   {
     id: 0,
@@ -444,6 +453,10 @@ export const getProjects = (language: Language): Project[] =>
         label: project.evidence.label[language],
         finding: project.evidence.finding[language],
       },
+      resources: project.resources?.map((resource) => ({
+        url: resource.url,
+        label: resource.label[language],
+      })),
       hashtags: project.hashtags,
       summary: project.summary[language],
       description: project.description[language],
