@@ -298,6 +298,41 @@ export default function ProjectDetails() {
             </GridItem>
           </Grid>
 
+          {project.resources && project.resources.length > 0 && (
+            <Stack
+              as={'section'}
+              aria-labelledby={'project-resources'}
+              spacing={3}
+              p={{ base: 5, md: 7 }}
+              borderWidth={'1px'}
+              borderColor={borderColor}
+              borderRadius={'2xl'}
+              bg={cardBg}>
+              <Heading id={'project-resources'} as={'h2'} size={'md'}>
+                {isPortuguese ? 'Comece por aqui' : 'Start here'}
+              </Heading>
+              <HStack flexWrap={'wrap'} gap={3}>
+                {project.resources.map((resource) => (
+                  <Button
+                    key={resource.url}
+                    as={'a'}
+                    href={resource.url}
+                    target={'_blank'}
+                    rel={'noreferrer'}
+                    maxW={'100%'}
+                    height={'auto'}
+                    minH={10}
+                    py={2}
+                    whiteSpace={'normal'}
+                    variant={'outline'}
+                    rightIcon={<FiArrowUpRight />}>
+                    {resource.label}
+                  </Button>
+                ))}
+              </HStack>
+            </Stack>
+          )}
+
           {project.evidence && (
             <Stack as={'section'} aria-labelledby={'project-evidence'} spacing={3} p={{ base: 5, md: 7 }} bg={softBg} borderRadius={'2xl'} borderWidth={'1px'} borderColor={borderColor}>
               <Heading id={'project-evidence'} as={'h2'} size={'md'}>
