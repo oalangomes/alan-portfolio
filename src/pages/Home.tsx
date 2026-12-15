@@ -24,7 +24,7 @@ const copy = {
     heading:
       'I design systems that make complex software easier to build, understand and evolve.',
     intro:
-      "I'm Alan Gomes, a software architect and hands-on engineer with a career that started in 2012. My work sits between software architecture, AI-assisted engineering, open-source developer tools and practical product delivery.",
+      "I'm Alan Gomes, a software architect and hands-on engineer with a career that started in 2012. My work sits between software architecture, AI-assisted engineering, Context Engineering, Code Intelligence, open-source developer tools and practical product delivery.",
     work: 'View selected work',
     caseStudies: 'Selected open-source work',
     evidence: 'Engineering evidence',
