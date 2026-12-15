@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: 'Applied AI',
-        text: 'Coding agents, context engineering, retrieval, evaluation, local models and experiments that connect AI capabilities to engineering constraints.',
+        text: 'Coding agents, Context Engineering, Code Intelligence, repository retrieval, evaluation, local models and experiments that connect AI capabilities to engineering constraints.',
       },
     ],
   },
@@ -113,7 +113,7 @@ const copy = {
       },
       {
         title: 'IA Aplicada',
-        text: 'Agentes de código, engenharia de contexto, retrieval, avaliação, modelos locais e experimentos que conectam capacidades de IA às restrições reais de engenharia.',
+        text: 'Agentes de código, engenharia de contexto, Code Intelligence, retrieval de repositórios, avaliação, modelos locais e experimentos que conectam capacidades de IA às restrições reais de engenharia.',
       },
     ],
   },
