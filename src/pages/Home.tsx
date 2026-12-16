@@ -20,11 +20,11 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 const copy = {
   en: {
-    badge: 'Software Architecture • AI Engineering • Developer Tooling',
+    badge: 'Software Architect | AI Engineering & Open Source Developer Tools',
     heading:
       'I design systems that make complex software easier to build, understand and evolve.',
     intro:
-      "I'm Alan Gomes, a software architect and hands-on engineer with a career that started in 2012. My work sits between architecture, product engineering, automation and the practical use of AI in software development.",
+      "I'm Alan Gomes, a software architect and hands-on engineer with a career that started in 2012. My work sits between software architecture, AI-assisted engineering, Context Engineering, Code Intelligence, open-source developer tools and practical product delivery.",
     work: 'View selected work',
     caseStudies: 'Selected open-source work',
     evidence: 'Engineering evidence',
@@ -54,11 +54,11 @@ const copy = {
     proofItems: ['Since 2012', 'Siemens & Bematech', 'Claro & Vivo', 'Enterprise consulting'],
   },
   'pt-BR': {
-    badge: 'Arquitetura de Software • Engenharia de IA • Developer Tooling',
+    badge: 'Arquiteto de Software • Engenharia de IA • Ferramentas Open Source para Desenvolvedores',
     heading:
       'Eu projeto sistemas que tornam software complexo mais fácil de construir, entender e evoluir.',
     intro:
-      'Sou Alan Gomes, arquiteto de software e engenheiro hands-on, com uma carreira iniciada em 2012. Meu trabalho está na interseção entre arquitetura, engenharia de produto, automação e uso prático de IA no desenvolvimento de software.',
+      'Sou Alan Gomes, arquiteto de software e engenheiro hands-on, com uma carreira iniciada em 2012. Meu trabalho está na interseção entre arquitetura de software, engenharia assistida por IA, engenharia de contexto, Code Intelligence, ferramentas open source para desenvolvedores e entrega prática de produtos.',
     work: 'Ver projetos selecionados',
     caseStudies: 'Projetos open source em destaque',
     evidence: 'Evidência técnica',

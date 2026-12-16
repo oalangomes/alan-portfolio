@@ -47,8 +47,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     const descriptionText =
       language === 'pt-BR'
-        ? 'Alan Gomes — Arquitetura de Software, Engenharia de IA, Developer Tooling e Engenharia de Produto.'
-        : 'Alan Gomes — Software Architecture, AI Engineering, Developer Tooling and Product Engineering.';
+        ? 'Alan Gomes — Arquitetura de Software, Engenharia de IA, Engenharia de Contexto e Ferramentas Open Source para Desenvolvedores.'
+        : 'Alan Gomes — Software Architect, AI Engineering, Context Engineering and Open Source Developer Tools.';
 
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',

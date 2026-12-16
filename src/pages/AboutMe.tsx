@@ -15,7 +15,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 const copy = {
   en: {
     eyebrow: 'About',
-    role: 'Software Architect • Hands-on Engineer • Digital Innovation',
+    role: 'Software Architect • AI Engineering • Open Source Developer Tools',
     intro: [
       'I started working in technology in 2012 and learned most of what I know the same way I still learn today: by taking real problems seriously enough to understand them, build something, validate it and improve the result.',
       'My background crosses enterprise commerce, backend engineering, integrations and solution architecture. Over time, my focus expanded from implementing systems to understanding why they become difficult to change — and how architecture, tooling and better engineering feedback loops can reduce that difficulty.',
@@ -61,13 +61,13 @@ const copy = {
       },
       {
         title: 'Applied AI',
-        text: 'Coding agents, context engineering, retrieval, evaluation, local models and experiments that connect AI capabilities to engineering constraints.',
+        text: 'Coding agents, Context Engineering, Code Intelligence, repository retrieval, evaluation, local models and experiments that connect AI capabilities to engineering constraints.',
       },
     ],
   },
   'pt-BR': {
     eyebrow: 'Sobre',
-    role: 'Arquiteto de Software • Engenheiro Hands-on • Inovação Digital',
+    role: 'Arquiteto de Software • Engenharia de IA • Ferramentas Open Source para Desenvolvedores',
     intro: [
       'Comecei a trabalhar com tecnologia em 2012 e aprendi a maior parte do que sei do mesmo jeito que continuo aprendendo hoje: levando problemas reais a sério o suficiente para entendê-los, construir algo, validar e melhorar o resultado.',
       'Minha trajetória passa por comércio enterprise, engenharia backend, integrações e arquitetura de soluções. Com o tempo, meu foco se expandiu da implementação de sistemas para entender por que eles se tornam difíceis de mudar — e como arquitetura, tooling e ciclos melhores de feedback de engenharia podem reduzir essa dificuldade.',
@@ -113,7 +113,7 @@ const copy = {
       },
       {
         title: 'IA Aplicada',
-        text: 'Agentes de código, engenharia de contexto, retrieval, avaliação, modelos locais e experimentos que conectam capacidades de IA às restrições reais de engenharia.',
+        text: 'Agentes de código, engenharia de contexto, Code Intelligence, retrieval de repositórios, avaliação, modelos locais e experimentos que conectam capacidades de IA às restrições reais de engenharia.',
       },
     ],
   },

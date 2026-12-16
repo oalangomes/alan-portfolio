@@ -28,7 +28,7 @@ test('renders the portfolio positioning in English', () => {
     }),
   ).toBeInTheDocument();
   expect(
-    screen.getByText(/Software Architecture • AI Engineering/i),
+    screen.getByText(/Software Architect.*AI Engineering.*Open Source Developer Tools/i),
   ).toBeInTheDocument();
   expect(screen.getByText('Coding agents')).toBeInTheDocument();
   expect(screen.getByText('Retrieval benchmarks')).toBeInTheDocument();
@@ -46,7 +46,7 @@ test('renders the portfolio positioning in Brazilian Portuguese', () => {
     }),
   ).toBeInTheDocument();
   expect(
-    screen.getByText(/Arquitetura de Software • Engenharia de IA/i),
+    screen.getByText(/Arquiteto de Software • Engenharia de IA • Ferramentas Open Source para Desenvolvedores/i),
   ).toBeInTheDocument();
   expect(screen.getByText('Agentes de código')).toBeInTheDocument();
   expect(screen.getByText('Benchmarks de retrieval')).toBeInTheDocument();
